@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chill Coffee - Home</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="dist/output.css" />
+<style>
+    @keyframes pageFadeIn { from {opacity:0;} to {opacity:1;} }
+    body { animation: pageFadeIn 1s ease-in-out; }
+
+    .slide-img { transform: scale(1.1); transition: transform 5s ease-in-out; }
+    .slide.active .slide-img { transform: scale(1); }
+    .caption { opacity:0; transform: translateY(20px); transition: all 0.8s ease; z-index:50; }
+    .slide.active .caption { opacity:1; transform: translateY(0); }
+
+    .card-animate:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+</style>
+</head>
+<body class="min-h-screen bg-[#f6f2e9] text-[#4b3f33] font-sans">
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex items-center justify-between backdrop-blur-sm bg-transparent transition-all duration-300">
+    <h1 class="text-white text-3xl font-bold">Chill Coffee</h1>
+    <ul class="flex gap-8 text-white font-semibold text-lg">
+        <li><a href="index.html" class="text-[#ffd7a0] font-semibold">Home</a></li>
+        <li><a href="menu.html" class="hover:text-gray-300">Menu</a></li>
+        <li><a href="about.html" class="hover:text-gray-300">About</a></li>
+        <li><a href="contact.html" class="hover:text-gray-300">Contact</a></li>
+    </ul>
+</nav>
+
+<script>
+window.addEventListener("scroll", () => {
+    const nav = document.getElementById("navbar");
+    if(window.scrollY>50){nav.classList.add("py-2","shadow-lg","bg-black/30"); nav.classList.remove("py-4");}
+    else{nav.classList.add("py-4"); nav.classList.remove("py-2","shadow-lg","bg-black/30");}
+});
+</script>
+
+<!-- HERO SLIDER -->
+<section class="relative w-full h-[85vh] overflow-hidden" id="heroSlider">
+    <!-- Slide 1 -->
+    <div class="slide absolute inset-0 opacity-100 transition-opacity duration-700 active">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" class="w-full h-full object-cover slide-img" />
+        <div class="caption absolute bottom-20 left-1/2 -translate-x-1/2 text-white text-center max-w-xl">
+            <h2 class="text-4xl md:text-5xl font-bold drop-shadow-xl">Premium Coffee Beans</h2>
+            <p class="text-lg md:text-xl mt-2">Freshly roasted aroma for your perfect day.</p>
+        </div>
+    </div>
+    <!-- Slide 2 -->
+    <div class="slide absolute inset-0 opacity-0 transition-opacity duration-700">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" class="w-full h-full object-cover slide-img" />
+        <div class="caption absolute bottom-20 left-1/2 -translate-x-1/2 text-white text-center max-w-xl">
+            <h2 class="text-4xl md:text-5xl font-bold drop-shadow-xl">Artistic Latte Craft</h2>
+            <p class="text-lg md:text-xl mt-2">Latte art made by passionate baristas.</p>
+        </div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="slide absolute inset-0 opacity-0 transition-opacity duration-700">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" class="w-full h-full object-cover slide-img" />
+        <div class="caption absolute bottom-20 left-1/2 -translate-x-1/2 text-white text-center max-w-xl">
+            <h2 class="text-4xl md:text-5xl font-bold drop-shadow-xl">Mocha Delight</h2>
+            <p class="text-lg md:text-xl mt-2">Rich blend of chocolate and espresso.</p>
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <button id="prevBtn" class="absolute left-6 top-1/2 -translate-y-1/2 bg-black/40 text-white p-4 rounded-full hover:bg-black/60 backdrop-blur-md">❮</button>
+    <button id="nextBtn" class="absolute right-6 top-1/2 -translate-y-1/2 bg-black/40 text-white p-4 rounded-full hover:bg-black/60 backdrop-blur-md">❯</button>
+
+    <!-- Dots -->
+    <div class="absolute bottom-6 w-full flex justify-center space-x-3 z-30">
+        <span class="dot w-3 h-3 rounded-full bg-white opacity-60 cursor-pointer"></span>
+        <span class="dot w-3 h-3 rounded-full bg-white opacity-60 cursor-pointer"></span>
+        <span class="dot w-3 h-3 rounded-full bg-white opacity-60 cursor-pointer"></span>
+    </div>
+
+    <!-- Gradient -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/30 to-black/70 z-10"></div>
+</section>
+
+<script>
+let slides=document.querySelectorAll('#heroSlider .slide');
+let dots=document.querySelectorAll('#heroSlider .dot');
+let index=0;
+
+function showSlide(i){
+    slides.forEach((s,idx)=>{s.style.opacity=idx===i?"1":"0"; s.classList.toggle("active",idx===i)});
+    dots.forEach((d,idx)=>d.style.opacity=idx===i?"1":"0.4");
+    index=i;
+}
+
+const nextSlide=()=>showSlide((index+1)%slides.length);
+const prevSlide=()=>showSlide((index-1+slides.length)%slides.length);
+
+document.getElementById("nextBtn").onclick=nextSlide;
+document.getElementById("prevBtn").onclick=prevSlide;
+dots.forEach((dot,i)=>dot.onclick=()=>showSlide(i));
+
+setInterval(nextSlide,6000);
+
+let startX=0;
+const slider=document.getElementById("heroSlider");
+slider.addEventListener("touchstart",e=>startX=e.touches[0].clientX);
+slider.addEventListener("touchend",e=>{
+    let endX=e.changedTouches[0].clientX;
+    if(startX-endX>50)nextSlide();
+    if(endX-startX>50)prevSlide();
+});
+</script>
+
+<!-- FAVORITES SECTION -->
+<section class="py-16 container mx-auto px-6">
+<h3 class="text-3xl font-bold text-center mb-10">Our Favorites</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+    <div class="bg-white shadow-lg rounded-xl overflow-hidden card-animate">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" class="w-full h-56 object-cover" />
+        <div class="p-6">
+            <h4 class="text-2xl font-semibold mb-2">Cappuccino</h4>
+            <p class="text-[#6b4e32]">Smooth, creamy, and perfectly balanced.</p>
+        </div>
+    </div>
+    <div class="bg-white shadow-lg rounded-xl overflow-hidden card-animate">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" class="w-full h-56 object-cover" />
+        <div class="p-6">
+            <h4 class="text-2xl font-semibold mb-2">Latte Art</h4>
+            <p class="text-[#6b4e32]">A beautiful blend of espresso and milk.</p>
+        </div>
+    </div>
+    <div class="bg-white shadow-lg rounded-xl overflow-hidden card-animate">
+        <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9" class="w-full h-56 object-cover" />
+        <div class="p-6">
+            <h4 class="text-2xl font-semibold mb-2">Mocha Bliss</h4>
+            <p class="text-[#6b4e32]">Rich chocolate combined with deep espresso.</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<footer class="bg-[#e8dfd0] text-center py-6 mt-10">
+    <p class="text-lg">© 2025 Chill Coffee Café. All Rights Reserved.</p>
+</footer>
+</body>
+</html>

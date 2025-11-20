@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chill Coffee - About</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="dist/output.css" />
+
+<style>
+    @keyframes pageFadeIn { from { opacity:0; } to { opacity:1;} }
+    body { animation: pageFadeIn 1s ease-in-out; }
+</style>
+</head>
+
+<body class="bg-[#f6f2e9] text-[#4b3f33] font-sans">
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex items-center justify-between backdrop-blur-sm bg-transparent">
+    <h1 class="text-white text-3xl font-bold">Chill Coffee</h1>
+    <ul class="flex gap-8 text-white font-semibold text-lg">
+        <li><a href="index.html" class="hover:text-gray-300">Home</a></li>
+        <li><a href="menu.html" class="hover:text-gray-300">Menu</a></li>
+        <li><a href="about.html" class="text-[#ffd7a0] font-semibold">About</a></li>
+        <li><a href="contact.html" class="hover:text-gray-300">Contact</a></li>
+    </ul>
+</nav>
+
+<script>
+    window.addEventListener("scroll", () => {
+        const nav = document.getElementById("navbar");
+        if (window.scrollY > 50) {
+            nav.classList.add("py-2", "shadow-lg", "bg-black/30");
+            nav.classList.remove("py-4");
+        } else {
+            nav.classList.add("py-4");
+            nav.classList.remove("py-2", "shadow-lg", "bg-black/30");
+        }
+    });
+</script>
+
+<!-- HERO HEADER -->
+<section class="w-full h-[60vh] relative overflow-hidden mt-16">
+    <img src="https://images.unsplash.com/photo-1523364724857-1adf7f1e1f2d?q=80" 
+         class="w-full h-full object-cover brightness-75">
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-white text-center">
+        <h1 class="text-5xl font-bold drop-shadow-xl">Our Story</h1>
+        <p class="text-lg mt-3 max-w-2xl">From humble roastery to a cozy community space.</p>
+    </div>
+</section>
+
+<!-- ABOUT CONTENT -->
+<main class="max-w-6xl mx-auto px-6 py-16">
+
+<section class="grid md:grid-cols-2 gap-12 items-center">
+    <img src="https://images.unsplash.com/photo-1523364724857-1adf7f1e1f2d?q=80"
+         class="rounded-2xl shadow-xl">
+
+    <div>
+        <h2 class="text-3xl font-bold text-[#3a2e25]">How We Started</h2>
+        <p class="mt-4 text-[#6b4e32] leading-relaxed">
+            Founded in 2020, Chill Coffee lahir dari mimpi sederhana: membuat ruang 
+            dimana setiap orang bisa menikmati kopi terbaik sambil merasa seperti di rumah sendiri.
+        </p>
+
+        <p class="mt-3 text-[#6b4e32] leading-relaxed">
+            Kami bermitra dengan petani kopi lokal, melakukan roasting batch kecil,
+            dan mengedepankan kualitas rasa pada setiap cangkir.
+        </p>
+
+        <ul class="mt-5 space-y-2 text-sm text-[#6b4e32]">
+            <li>• Direct trade partners</li>
+            <li>• Small batch roasting</li>
+            <li>• Community workshops & events</li>
+        </ul>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="mt-20">
+    <h2 class="text-3xl font-bold text-center text-[#3a2e25]">Meet the Team</h2>
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div class="bg-white p-6 rounded-xl shadow-lg hover:scale-105 transition">
+            <img src="https://media.licdn.com/dms/image/v2/D4E03AQEy-iMcADJZOA/profile-displayphoto-scale_400_400/B4EZog09bgKcAg-/0/1761487346522?e=1765411200&v=beta&t=TYykHBeJkdg3FBxjp7lS03G-nZli4l6ly2WHFq27A3I"
+                 class="w-24 h-24 rounded-full object-cover mx-auto">
+            <h4 class="text-xl font-semibold mt-4 text-center">Izzu – Head Barista</h4>
+            <p class="text-center text-[#6b4e32] text-sm mt-1">Latte art specialist.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg hover:scale-105 transition">
+            <img src="https://images.unsplash.com/photo-1541233349642-6e425fe6190e?q=80"
+                 class="w-24 h-24 rounded-full object-cover mx-auto">
+            <h4 class="text-xl font-semibold mt-4 text-center">Ariellyo – Roaster</h4>
+            <p class="text-center text-[#6b4e32] text-sm mt-1">Origin flavor expert.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg hover:scale-105 transition">
+            <img src="https://media.licdn.com/dms/image/v2/D5603AQHspigqMypNvg/profile-displayphoto-scale_400_400/B56ZpS55x8HYAg-/0/1762327504233?e=1765411200&v=beta&t=snTdjSTICZfno_y56hd5Npx0ffBLNqd08Qn4N-J3OgE"
+                 class="w-24 h-24 rounded-full object-cover mx-auto">
+            <h4 class="text-xl font-semibold mt-4 text-center">Azza – Floor Manager</h4>
+            <p class="text-center text-[#6b4e32] text-sm mt-1">Ensures the best experience.</p>
+        </div>
+    </div>
+</section>
+
+<!-- HIGHLIGHT DRINKS -->
+<section class="mt-20">
+    <h2 class="text-3xl font-bold text-center text-[#3a2e25] mb-10">Our Favorites</h2>
+
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:scale-105 transition">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348"
+                 class="w-full h-56 object-cover">
+            <div class="p-4">
+                <h4 class="font-semibold text-lg">Cappuccino</h4>
+                <p class="text-[#6b4e32] text-sm mt-1">Smooth, creamy, and perfectly balanced.</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:scale-105 transition">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93"
+                 class="w-full h-56 object-cover">
+            <div class="p-4">
+                <h4 class="font-semibold text-lg">Latte Art</h4>
+                <p class="text-[#6b4e32] text-sm mt-1">A beautiful blend of espresso and milk.</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:scale-105 transition">
+            <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9"
+                 class="w-full h-56 object-cover">
+            <div class="p-4">
+                <h4 class="font-semibold text-lg">Mocha Bliss</h4>
+                <p class="text-[#6b4e32] text-sm mt-1">Rich chocolate combined with deep espresso.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-[#e8dfd0] text-center py-6 mt-20">
+    <p class="text-lg">© 2025 Chill Coffee. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
